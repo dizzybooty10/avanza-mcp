@@ -12,8 +12,6 @@ from fastmcp import FastMCP
 
 from .client import AvanzaClient
 
-from avanza_mcp.tools.stock_screener import get_top_gainers
-
 _auth_session_provider: Callable[[], Any | None] | None = None
 _auth_session_invalidator: Callable[[], Awaitable[None]] | None = None
 
@@ -71,6 +69,8 @@ mcp = FastMCP(
         "Optional reference: avanza://docs/usage and avanza://docs/quick-start."
     ),
 )
+
+from avanza_mcp.tools.stock_screener import get_top_gainers
 
 mcp.tool()(get_top_gainers)
 
